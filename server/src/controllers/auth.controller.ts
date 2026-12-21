@@ -12,12 +12,14 @@ import {
   loginSchema,
 } from "../validators/auth.validator.js";
 
+
 const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "strict" as const,
+  sameSite: (process.env.NODE_ENV === "production" ? "none" : "strict") as "none" | "strict",
   path: "/",
 };
+
 
 const sendAuthResponse = (
   res: Response,

@@ -281,18 +281,18 @@ export const updateBugStatus = async (
     if (!bug.assignee || String(bug.assignee) !== userId) {
       throw new Error("Developers can only update bugs assigned to them");
     }
-
-    const project = await Project.findOne({
-      _id: bug.project,
-      members: userId,
-    });
-
-    if (!project) {
-      throw new Error("You are not authorized to update this bug");
-    }
   }
 
   if (user.role !== "ADMIN" && user.role !== "DEVELOPER") {
+    throw new Error("You are not authorized to update this bug");
+  }
+
+  const project = await Project.findOne({
+    _id: bug.project,
+    members: userId,
+  });
+
+  if (!project) {
     throw new Error("You are not authorized to update this bug");
   }
 

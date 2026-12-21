@@ -132,7 +132,7 @@ export const getCurrentUser = async (
     });
   }
 };
-export const refresh = async (req: Request, res: Response) => {console.log("Received cookies:", req.cookies);
+export const refresh = async (req: Request, res: Response) => {
   try {
     const refreshToken = req.cookies?.refreshToken;
 

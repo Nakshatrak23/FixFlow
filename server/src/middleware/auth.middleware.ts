@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
+import User from "../models/User.js";
 
 export interface AuthRequest extends Request {
   user?: {
@@ -8,14 +9,12 @@ export interface AuthRequest extends Request {
   };
 }
 
-export const authenticate = (
+export const authenticate = async (
   req: AuthRequest,
   res: Response,
   next: NextFunction
 ) => {
   try {
-    console.log("Cookie header received:", !!req.headers.cookie);
-console.log("Parsed cookie names:", Object.keys(req.cookies || {}));
     const token = req.cookies?.accessToken;
 
     if (!token) {
@@ -36,9 +35,20 @@ console.log("Parsed cookie names:", Object.keys(req.cookies || {}));
       role: string;
     };
 
+    const user = await User.findById(decoded.userId).select(
+      "role isActive"
+    );
+
+    if (!user || !user.isActive) {
+      return res.status(401).json({
+        success: false,
+        message: "Access denied. Account is inactive or unavailable.",
+      });
+    }
+
     req.user = {
       userId: decoded.userId,
-      role: decoded.role,
+      role: user.role,
     };
 
     next();

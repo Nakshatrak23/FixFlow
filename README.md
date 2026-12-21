@@ -1,28 +1,42 @@
-# FixFlow – Bug Tracking & Project Management Platform
+# FixFlow - Bug Tracking & Project Management Platform
 
-FixFlow is a full-stack MERN application designed to help development teams manage projects, report bugs, assign tasks, track issue lifecycles, and monitor project progress through an interactive dashboard.
+FixFlow is a full-stack MERN application that helps development teams manage projects, report and assign bugs, track issue lifecycles, collaborate through comments, and monitor progress using an interactive dashboard.
+
+## Screenshots
+
+### Login
+![FixFlow Login](docs/screenshots/login-page.png)
+
+### Dashboard
+![FixFlow Dashboard](docs/screenshots/dashboard.png)
+
+### Kanban Board
+![FixFlow Kanban Board](docs/screenshots/kanban-board.png)
+
+### Bug Details
+![FixFlow Bug Details](docs/screenshots/bug-details.png)
 
 ## Features
 
 ### Authentication & Authorization
 - User registration and login.
-- JWT-based authentication with access and refresh tokens.
-- Secure HTTP-only authentication cookies.
+- JWT authentication with access and refresh tokens.
+- HTTP-only authentication cookies.
 - Role-Based Access Control (RBAC).
-- Three user roles: Admin, Developer, and Reporter.
-- Protected API routes.
+- Three roles: Admin, Developer, and Reporter.
+- Protected API routes and account status validation.
 
 ### Project Management
 - Create and manage projects.
-- Project membership management.
+- Project membership validation.
 - Project-specific developer listing.
-- Project access validation.
+- Project-level access control.
 
 ### Bug Tracking
 - Create, view, and update bugs.
 - Assign bugs to developers.
-- Set bug priorities: Low, Medium, High, and Critical.
-- Search and filter bugs by status and priority.
+- Four priority levels: Low, Medium, High, and Critical.
+- Search and filter by status and priority.
 - Server-side pagination.
 - Role-based bug update permissions.
 
@@ -32,13 +46,13 @@ Bugs follow a controlled workflow:
 
 `Open → In Progress → In Review → Resolved → Closed`
 
-Bugs can also be reopened when necessary.
+Bugs can also be reopened when necessary. The backend validates permitted status transitions.
 
 ### Kanban Board
 - Interactive drag-and-drop Kanban board.
 - Six workflow columns.
 - Status updates through drag-and-drop.
-- Backend validation of allowed status transitions.
+- Backend validation of status transitions.
 
 ### Dashboard & Analytics
 - Total bug count.
@@ -66,7 +80,7 @@ Bugs can also be reopened when necessary.
 | Charts | Recharts |
 | Validation | Zod |
 | Testing | Vitest, Supertest |
-| Code Management | Git, GitHub |
+| Version Control | Git, GitHub |
 
 ## Project Structure
 
@@ -89,6 +103,8 @@ FixFlow/
 │   │   ├── app.ts
 │   │   └── server.ts
 │   └── tests/
+├── docs/
+│   └── screenshots/
 ├── .env.example
 ├── package.json
 └── README.md
@@ -100,7 +116,7 @@ FixFlow/
 
 - Node.js
 - npm
-- MongoDB Atlas account or a MongoDB instance
+- MongoDB Atlas account or a local MongoDB instance
 - Git
 
 ### 1. Clone the repository
@@ -118,4 +134,82 @@ npm install
 
 ### 3. Configure environment variables
 
-Create a `.env` file in the project root using `.env.example` as a
+Create a `.env` file in the project root using `.env.example` as a reference.
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+ACCESS_TOKEN_SECRET=your_access_token_secret
+REFRESH_TOKEN_SECRET=your_refresh_token_secret
+```
+
+Replace the placeholder values with your own MongoDB connection string and strong, unique JWT secrets.
+
+**Never commit your `.env` file or expose your secret values.**
+
+### 4. Start the backend
+
+```bash
+npm run dev -w server
+```
+
+Backend runs at:
+
+`http://localhost:5000`
+
+### 5. Start the frontend
+
+Open another terminal from the project root:
+
+```bash
+npm run dev -w client
+```
+
+Open the local frontend URL displayed by Vite, usually:
+
+`http://localhost:5173`
+
+## Testing
+
+Run backend tests:
+
+```bash
+npm test -w server
+```
+
+Run backend TypeScript checks:
+
+```bash
+npm run typecheck -w server
+```
+
+Build the backend:
+
+```bash
+npm run build -w server
+```
+
+Build the frontend:
+
+```bash
+npm run build -w client
+```
+
+## Security
+
+- Password hashing with bcryptjs.
+- JWT-based authentication.
+- HTTP-only authentication cookies.
+- Role-based authorization.
+- Project membership and bug assignment checks.
+- Login and registration rate limiting.
+- Server-side validation using Zod.
+- Automated authentication and authorization regression tests.
+
+## Repository
+
+GitHub: https://github.com/Nakshatrak23/FixFlow
+
+---
+
+**FixFlow** – Streamlining bug tracking and team collaboration.
